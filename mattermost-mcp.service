@@ -1,0 +1,24 @@
+[Unit]
+Description=Mattermost MCP server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mcp
+Group=mcp
+WorkingDirectory=/opt/mattermost-mcp
+EnvironmentFile=/etc/mattermost-mcp.env
+ExecStart=/opt/mattermost-mcp/.venv/bin/python /opt/mattermost-mcp/server.py
+Restart=on-failure
+RestartSec=3
+# Persistent storage for the OAuth database -> /var/lib/mattermost-mcp
+StateDirectory=mattermost-mcp
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

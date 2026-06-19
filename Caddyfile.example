@@ -1,0 +1,5 @@
+# Caddy auto-provisions HTTPS via Let's Encrypt.
+# Point a DNS A record (e.g. mcp.your-domain.example) at this VPS first.
+mcp.your-domain.example {
+    reverse_proxy 127.0.0.1:8000
+}
